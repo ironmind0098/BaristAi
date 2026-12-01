@@ -6,6 +6,27 @@
   --font-mono: 'Vazirmatn', 'Plus Jakarta Sans', monospace;
 }
 
+:root {
+  --theme-bg-main: #12100E;
+  --theme-bg-surface: #1A1613;
+  --theme-bg-elevated: #241C16;
+  --theme-bg-header: #161311;
+  --theme-bg-footer: #0E0C0A;
+  --theme-border: #2D2622;
+  --theme-border-strong: #423429;
+  --theme-text-primary: #FAF5EB;
+  --theme-text-secondary: #D8CFBF;
+  --theme-text-muted: #A89F91;
+  --theme-accent: #F59E0B;
+  --theme-accent-light: #FBBF24;
+  --theme-accent-hover: #D97706;
+  --theme-accent-text: #161311;
+  --theme-font-body: 'Vazirmatn', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  --theme-font-heading: 'Vazirmatn', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  --theme-radius-card: 1rem;
+  --theme-radius-btn: 0.75rem;
+}
+
 @layer base {
   body {
     font-family: 'Vazirmatn', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
@@ -22,6 +43,187 @@
 
 .font-display {
   font-family: 'Lalezar', 'Vazirmatn', sans-serif;
+}
+
+/* ==========================================================================
+   DYNAMIC CAFE THEME ENGINE (Scoped to Customer Site & Live Preview)
+   ========================================================================== */
+
+.customer-theme-root {
+  background-color: var(--theme-bg-main) !important;
+  color: var(--theme-text-primary) !important;
+  font-family: var(--theme-font-body) !important;
+  transition: background-color 0.25s ease, color 0.25s ease;
+}
+
+.customer-theme-root h1,
+.customer-theme-root h2,
+.customer-theme-root h3,
+.customer-theme-root .font-serif,
+.customer-theme-root .font-display {
+  font-family: var(--theme-font-heading) !important;
+}
+
+/* Accent color overrides (applies in all themes whenever accent is customized or non-default) */
+.customer-theme-root[data-theme-custom="true"] [class*="bg-[#F59E0B]"],
+.customer-theme-root[data-theme-custom="true"] [class*="bg-[#D97706]"],
+.customer-theme-root[data-theme-custom="true"] [class*="from-[#F59E0B]"],
+.customer-theme-root[data-theme-custom="true"] [class*="from-[#FBBF24]"] {
+  background-color: var(--theme-accent) !important;
+  background-image: linear-gradient(135deg, var(--theme-accent), var(--theme-accent-hover)) !important;
+  color: var(--theme-accent-text) !important;
+}
+
+.customer-theme-root[data-theme-custom="true"] [class*="bg-[#F59E0B]"] *,
+.customer-theme-root[data-theme-custom="true"] [class*="from-[#F59E0B]"] *,
+.customer-theme-root[data-theme-custom="true"] [class*="from-[#FBBF24]"] * {
+  color: var(--theme-accent-text);
+}
+
+.customer-theme-root[data-theme-custom="true"] [class*="text-[#F59E0B]"],
+.customer-theme-root[data-theme-custom="true"] [class*="text-[#FBBF24]"] {
+  color: var(--theme-accent) !important;
+}
+
+.customer-theme-root[data-theme-custom="true"] [class*="border-[#F59E0B]"],
+.customer-theme-root[data-theme-custom="true"] [class*="border-[#D97706]"] {
+  border-color: var(--theme-accent) !important;
+}
+
+/* Surface, background, border & text adaptation for non-espresso themes (both Light & Matcha Dark) */
+.customer-theme-root[data-theme-preset]:not([data-theme-preset="espresso"]) [class*="bg-[#12100E]"],
+.customer-theme-root[data-theme-preset]:not([data-theme-preset="espresso"]) [class*="bg-[#110E0C]"],
+.customer-theme-root[data-theme-preset]:not([data-theme-preset="espresso"]) [class*="bg-[#0E0C0A]"] {
+  background-color: var(--theme-bg-main) !important;
+}
+
+.customer-theme-root[data-theme-preset]:not([data-theme-preset="espresso"]) header {
+  background-color: color-mix(in srgb, var(--theme-bg-header) 94%, transparent) !important;
+  border-color: var(--theme-border) !important;
+}
+
+.customer-theme-root[data-theme-preset]:not([data-theme-preset="espresso"]) footer {
+  background-color: var(--theme-bg-footer) !important;
+  border-color: var(--theme-border) !important;
+}
+
+.customer-theme-root[data-theme-preset]:not([data-theme-preset="espresso"]) [class*="bg-[#161311]"],
+.customer-theme-root[data-theme-preset]:not([data-theme-preset="espresso"]) [class*="bg-[#16120F]"],
+.customer-theme-root[data-theme-preset]:not([data-theme-preset="espresso"]) [class*="bg-[#171310]"],
+.customer-theme-root[data-theme-preset]:not([data-theme-preset="espresso"]) [class*="bg-[#181412]"],
+.customer-theme-root[data-theme-preset]:not([data-theme-preset="espresso"]) [class*="bg-[#191512]"],
+.customer-theme-root[data-theme-preset]:not([data-theme-preset="espresso"]) [class*="bg-[#1A1613]"],
+.customer-theme-root[data-theme-preset]:not([data-theme-preset="espresso"]) [class*="bg-[#1B1613]"],
+.customer-theme-root[data-theme-preset]:not([data-theme-preset="espresso"]) [class*="bg-[#1C1714]"],
+.customer-theme-root[data-theme-preset]:not([data-theme-preset="espresso"]) [class*="bg-[#1D1713]"],
+.customer-theme-root[data-theme-preset]:not([data-theme-preset="espresso"]) [class*="bg-[#1D1814]"],
+.customer-theme-root[data-theme-preset]:not([data-theme-preset="espresso"]) [class*="bg-[#14100D]"],
+.customer-theme-root[data-theme-preset]:not([data-theme-preset="espresso"]) [class*="bg-[#14100E]"],
+.customer-theme-root[data-theme-preset]:not([data-theme-preset="espresso"]) [class*="bg-[#13100E]"] {
+  background-color: var(--theme-bg-surface) !important;
+  background-image: none !important;
+}
+
+.customer-theme-root[data-theme-preset]:not([data-theme-preset="espresso"]) [class*="from-[#1D1713]"],
+.customer-theme-root[data-theme-preset]:not([data-theme-preset="espresso"]) [class*="from-[#16120F]"] {
+  background-color: var(--theme-bg-surface) !important;
+  background-image: none !important;
+}
+
+.customer-theme-root[data-theme-preset]:not([data-theme-preset="espresso"]) [class*="bg-[#221A15]"],
+.customer-theme-root[data-theme-preset]:not([data-theme-preset="espresso"]) [class*="bg-[#231A14]"],
+.customer-theme-root[data-theme-preset]:not([data-theme-preset="espresso"]) [class*="bg-[#231C16]"],
+.customer-theme-root[data-theme-preset]:not([data-theme-preset="espresso"]) [class*="bg-[#231D18]"],
+.customer-theme-root[data-theme-preset]:not([data-theme-preset="espresso"]) [class*="bg-[#241C16]"],
+.customer-theme-root[data-theme-preset]:not([data-theme-preset="espresso"]) [class*="bg-[#251E18]"],
+.customer-theme-root[data-theme-preset]:not([data-theme-preset="espresso"]) [class*="bg-[#261E18]"],
+.customer-theme-root[data-theme-preset]:not([data-theme-preset="espresso"]) [class*="bg-[#271F18]"],
+.customer-theme-root[data-theme-preset]:not([data-theme-preset="espresso"]) [class*="bg-[#282019]"],
+.customer-theme-root[data-theme-preset]:not([data-theme-preset="espresso"]) [class*="bg-[#28201A]"],
+.customer-theme-root[data-theme-preset]:not([data-theme-preset="espresso"]) [class*="bg-[#292018]"],
+.customer-theme-root[data-theme-preset]:not([data-theme-preset="espresso"]) [class*="bg-[#29221C]"],
+.customer-theme-root[data-theme-preset]:not([data-theme-preset="espresso"]) [class*="bg-[#30251D]"],
+.customer-theme-root[data-theme-preset]:not([data-theme-preset="espresso"]) [class*="bg-[#31261E]"] {
+  background-color: var(--theme-bg-elevated) !important;
+}
+
+/* Borders */
+.customer-theme-root[data-theme-preset]:not([data-theme-preset="espresso"]) [class*="border-[#2"],
+.customer-theme-root[data-theme-preset]:not([data-theme-preset="espresso"]) [class*="border-[#3"] {
+  border-color: var(--theme-border) !important;
+}
+
+.customer-theme-root[data-theme-preset]:not([data-theme-preset="espresso"]) [class*="border-[#4"] {
+  border-color: var(--theme-border-strong) !important;
+}
+
+/* Text colors for light themes */
+.customer-theme-root[data-theme-mode="light"] [class*="text-white"],
+.customer-theme-root[data-theme-mode="light"] [class*="text-[#FAF5EB]"],
+.customer-theme-root[data-theme-mode="light"] [class*="text-[#F3EED9]"],
+.customer-theme-root[data-theme-mode="light"] [class*="text-[#FFFDF9]"] {
+  color: var(--theme-text-primary) !important;
+}
+
+.customer-theme-root[data-theme-mode="light"] [class*="text-[#D8CFBF]"],
+.customer-theme-root[data-theme-mode="light"] [class*="text-[#D4C9BC]"],
+.customer-theme-root[data-theme-mode="light"] [class*="text-[#C4BDB2]"],
+.customer-theme-root[data-theme-mode="light"] [class*="text-[#C4BCB0]"] {
+  color: var(--theme-text-secondary) !important;
+}
+
+.customer-theme-root[data-theme-mode="light"] [class*="text-[#A89F91]"],
+.customer-theme-root[data-theme-mode="light"] [class*="text-[#9E9486]"],
+.customer-theme-root[data-theme-mode="light"] [class*="text-[#9E9385]"],
+.customer-theme-root[data-theme-mode="light"] [class*="text-[#8C8275]"],
+.customer-theme-root[data-theme-mode="light"] [class*="text-[#8C8173]"] {
+  color: var(--theme-text-muted) !important;
+}
+
+/* Keep badges / buttons with bright accent or red/emerald backgrounds readable in light mode */
+.customer-theme-root[data-theme-mode="light"] [class*="bg-[#EF4444]"],
+.customer-theme-root[data-theme-mode="light"] [class*="bg-red-600"],
+.customer-theme-root[data-theme-mode="light"] [class*="bg-emerald-600"] {
+  color: #FFFFFF !important;
+}
+
+.customer-theme-root[data-theme-mode="light"] [class*="bg-emerald-950"] {
+  background-color: #ECFDF5 !important;
+  color: #065F46 !important;
+}
+
+.customer-theme-root[data-theme-mode="light"] [class*="text-emerald-200"],
+.customer-theme-root[data-theme-mode="light"] [class*="text-emerald-300"],
+.customer-theme-root[data-theme-mode="light"] [class*="text-emerald-400"] {
+  color: #047857 !important;
+}
+
+.customer-theme-root[data-theme-mode="light"] [class*="bg-[#15231B]"] {
+  background-color: #ECFDF5 !important;
+}
+
+/* Hero image fade overlay adapts cleanly in light mode */
+.customer-theme-root[data-theme-mode="light"] .hero-photo-fade {
+  background: linear-gradient(to left, transparent, color-mix(in srgb, var(--theme-bg-surface) 35%, transparent), var(--theme-bg-surface)) !important;
+}
+
+/* Border radius customization */
+.customer-theme-root[data-theme-radius="sharp"] .rounded-2xl,
+.customer-theme-root[data-theme-radius="sharp"] .rounded-3xl {
+  border-radius: var(--theme-radius-card) !important;
+}
+
+.customer-theme-root[data-theme-radius="sharp"] .rounded-xl {
+  border-radius: var(--theme-radius-btn) !important;
+}
+
+.customer-theme-root[data-theme-radius="pill"] button.rounded-xl,
+.customer-theme-root[data-theme-radius="pill"] a.rounded-xl {
+  border-radius: 9999px !important;
+}
+
+.customer-theme-root[data-theme-radius="pill"] .rounded-2xl {
+  border-radius: var(--theme-radius-card) !important;
 }
 
 /* Custom scrollbars */

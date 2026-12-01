@@ -410,7 +410,7 @@ export const DigitalMenu: React.FC<DigitalMenuProps> = ({
               referrerPolicy="no-referrer"
               className="w-full h-full object-cover"
             />
-            <div className="absolute inset-0 bg-gradient-to-t lg:bg-gradient-to-r from-[#16120F] via-[#16120F]/45 to-transparent" />
+            <div className="hero-photo-fade absolute inset-0 bg-gradient-to-t lg:bg-gradient-to-r from-[#16120F] via-[#16120F]/45 to-transparent" />
           </div>
         </div>
       </div>

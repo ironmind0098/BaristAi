@@ -19,7 +19,8 @@ import {
   Trash2,
   X,
   Save,
-  Tag
+  Tag,
+  Palette
 } from 'lucide-react';
 import {
   Order,
@@ -28,8 +29,10 @@ import {
   OrderStatus,
   CategoryId,
   CoffeePriceMatrix,
-  SizeOrVariantOption
+  SizeOrVariantOption,
+  CafeThemeConfig
 } from '../types';
+import { ThemeCustomizerTab } from './ThemeCustomizerTab';
 import {
   getContextualItemTitle,
   getDiscountedPrice,
@@ -44,6 +47,9 @@ interface AdminPanelProps {
   inventory: InventoryItem[];
   menuItems: MenuItem[];
   heroImage: string;
+  themeConfig: CafeThemeConfig;
+  onUpdateThemeConfig: (next: CafeThemeConfig) => void;
+  onResetThemeConfig: () => void;
   onUpdateHeroImage: (newImage: string) => void;
   onResetHeroImage: () => void;
   onUpdateOrderStatus: (orderId: string, newStatus: OrderStatus) => void;
@@ -59,6 +65,9 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({
   inventory,
   menuItems,
   heroImage,
+  themeConfig,
+  onUpdateThemeConfig,
+  onResetThemeConfig,
   onUpdateHeroImage,
   onResetHeroImage,
   onUpdateOrderStatus,
@@ -69,7 +78,7 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({
   onResetAllMenuItems
 }) => {
   const [activeSubTab, setActiveSubTab] = useState<
-    'menu_images' | 'financial' | 'inventory' | 'orders' | 'ai_insights'
+    'menu_images' | 'appearance' | 'financial' | 'inventory' | 'orders' | 'ai_insights'
   >('menu_images');
   const [financialTimeframe, setFinancialTimeframe] = useState<'daily' | 'weekly' | 'monthly'>('daily');
 
@@ -416,9 +425,10 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({
         </div>
 
         {/* Sub-tab navigation (Full width, wrapped grid without horizontal scroll) */}
-        <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-2 bg-[#171310] p-2 rounded-2xl border border-[#2D241E] w-full">
+        <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-2 bg-[#171310] p-2 rounded-2xl border border-[#2D241E] w-full">
           {[
-            { id: 'menu_images', label: `مدیریت آیتم‌ها، قیمت و عکس (${menuItems.length})`, icon: Edit3 },
+            { id: 'menu_images', label: `مدیریت منو (${menuItems.length})`, icon: Edit3 },
+            { id: 'appearance', label: 'ظاهر، رنگ و فونت', icon: Palette },
             { id: 'financial', label: 'گزارش سود و مالی', icon: DollarSign },
             { id: 'inventory', label: `انبارداری (${lowStockItems.length > 0 ? 'هشدار' : 'سالم'})`, icon: Package },
             { id: 'orders', label: `سفارشات زنده (${orders.filter(o => o.status !== 'served').length})`, icon: Clock },
@@ -1674,6 +1684,16 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({
             })}
           </div>
         </div>
+      )}
+
+      {/* SUB-TAB: APPEARANCE, THEME & FONTS */}
+      {activeSubTab === 'appearance' && (
+        <ThemeCustomizerTab
+          themeConfig={themeConfig}
+          onUpdateThemeConfig={onUpdateThemeConfig}
+          onResetThemeConfig={onResetThemeConfig}
+          onNotify={showToast}
+        />
       )}
 
       {/* SUB-TAB 4: AI INSIGHTS */}

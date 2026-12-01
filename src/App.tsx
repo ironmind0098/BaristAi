@@ -18,13 +18,21 @@ import {
   CartItem,
   Order,
   InventoryItem,
-  OrderStatus
+  OrderStatus,
+  CafeThemeConfig
 } from './types';
+import {
+  DEFAULT_THEME_CONFIG,
+  getPresetById,
+  getThemeCssVariables,
+  isDefaultEspressoTheme
+} from './config/themePresets';
 
 const MENU_STORAGE_KEY = 'passincafe_menu_full_v6';
 const PREV_MENU_STORAGE_KEY = 'passincafe_menu_full_v5';
 const ORDERS_STORAGE_KEY = 'passincafe_orders_v3';
 const HERO_IMAGE_STORAGE_KEY = 'passincafe_hero_image_v1';
+const THEME_STORAGE_KEY = 'passincafe_theme_config_v1';
 const ADMIN_AUTH_KEY = 'passincafe_admin_auth';
 const DEFAULT_LOGO_PATH = '/images/passin_logo.png';
 const DEFAULT_HERO_IMAGE = '/images/cafe_hero_ambiance_1791965391181.jpg';
@@ -113,6 +121,18 @@ export default function App() {
     }
     return DEFAULT_HERO_IMAGE;
   });
+  const [themeConfig, setThemeConfig] = useState<CafeThemeConfig>(() => {
+    try {
+      const saved = localStorage.getItem(THEME_STORAGE_KEY);
+      if (saved) {
+        const parsed = JSON.parse(saved);
+        return { ...DEFAULT_THEME_CONFIG, ...parsed };
+      }
+    } catch (e) {
+      console.error(e);
+    }
+    return DEFAULT_THEME_CONFIG;
+  });
 
   // Modal States
   const [currentTable] = useState<string>('کافه پسین');
@@ -136,6 +156,12 @@ export default function App() {
         }
       } else if (e.key === HERO_IMAGE_STORAGE_KEY) {
         setHeroImage(e.newValue || DEFAULT_HERO_IMAGE);
+      } else if (e.key === THEME_STORAGE_KEY && e.newValue) {
+        try {
+          setThemeConfig({ ...DEFAULT_THEME_CONFIG, ...JSON.parse(e.newValue) });
+        } catch (err) {
+          console.error(err);
+        }
       }
     };
 
@@ -148,6 +174,15 @@ export default function App() {
       window.removeEventListener('storage', handleStorageSync);
     };
   }, []);
+
+  // Save theme config to localStorage
+  useEffect(() => {
+    try {
+      localStorage.setItem(THEME_STORAGE_KEY, JSON.stringify(themeConfig));
+    } catch (e) {
+      console.error('Failed to save theme config to localStorage:', e);
+    }
+  }, [themeConfig]);
 
   // Save hero banner image to localStorage
   useEffect(() => {
@@ -537,6 +572,9 @@ export default function App() {
             inventory={inventory}
             menuItems={menuItems}
             heroImage={heroImage}
+            themeConfig={themeConfig}
+            onUpdateThemeConfig={setThemeConfig}
+            onResetThemeConfig={() => setThemeConfig(DEFAULT_THEME_CONFIG)}
             onUpdateHeroImage={setHeroImage}
             onResetHeroImage={() => setHeroImage(DEFAULT_HERO_IMAGE)}
             onUpdateOrderStatus={handleUpdateOrderStatus}
@@ -554,8 +592,19 @@ export default function App() {
   // =========================================================================
   // CUSTOMER-FACING DIGITAL MENU APPLICATION (/)
   // =========================================================================
+  const activeThemePreset = getPresetById(themeConfig.presetId);
+  const customerThemeVars = getThemeCssVariables(themeConfig);
+  const isCustomTheme = !isDefaultEspressoTheme(themeConfig);
+
   return (
-    <div className="min-h-screen bg-[#12100E] text-[#F3EED9] flex flex-col justify-between selection:bg-[#F59E0B]/20 selection:text-white">
+    <div
+      className="customer-theme-root min-h-screen bg-[#12100E] text-[#F3EED9] flex flex-col justify-between selection:bg-[#F59E0B]/20 selection:text-white"
+      data-theme-preset={themeConfig.presetId}
+      data-theme-mode={activeThemePreset.mode}
+      data-theme-radius={themeConfig.borderRadius}
+      data-theme-custom={isCustomTheme ? 'true' : 'false'}
+      style={customerThemeVars}
+    >
       
       {/* Customer Header */}
       <Header

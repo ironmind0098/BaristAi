@@ -135,3 +135,14 @@ export interface FinancialSummary {
   averageOrderValue: number;
   profitMarginPercent: number;
 }
+
+export type ThemePresetId = 'espresso' | 'latte' | 'matcha' | 'terracotta' | 'scandi';
+export type FontPresetId = 'modern' | 'cafe_display' | 'rounded' | 'classic';
+export type BorderRadiusStyle = 'sharp' | 'balanced' | 'pill';
+
+export interface CafeThemeConfig {
+  presetId: ThemePresetId;
+  accentColor: string;
+  fontPresetId: FontPresetId;
+  borderRadius: BorderRadiusStyle;
+}
